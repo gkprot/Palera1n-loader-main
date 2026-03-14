@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Palera1n JailBreaker</title>
+
+<style>
+
+body{
+background:black;
+color:#00ff9c;
+font-family:monospace;
+text-align:center;
+margin:0;
+overflow:hidden;
+}
+
+h1{
+margin-top:20px;
+font-size:36px;
+}
+
+#console{
+width:85%;
+height:350px;
+margin:25px auto;
+border:2px solid #00ff9c;
+padding:10px;
+overflow-y:auto;
+text-align:left;
+background:#050505;
+}
+
+button{
+padding:16px 40px;
+font-size:22px;
+background:#00ff9c;
+border:none;
+cursor:pointer;
+font-weight:bold;
+}
+
+button:hover{
+background:#00c97a;
+}
+
+.virus{
+position:absolute;
+color:red;
+font-size:20px;
+font-weight:bold;
+animation:shake 0.25s infinite;
+}
+
+.window{
+position:absolute;
+background:#111;
+border:3px solid red;
+width:180px;
+height:100px;
+color:white;
+font-weight:bold;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:22px;
+}
+
+@keyframes shake{
+0%{transform:translate(0,0)}
+25%{transform:translate(4px,-4px)}
+50%{transform:translate(-4px,4px)}
+75%{transform:translate(4px,4px)}
+100%{transform:translate(-4px,-4px)}
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>Palera1n JailBreaker</h1>
+
+<div id="console"></div>
+
+<button onclick="startJB()">JailBreak</button>
+
+<script>
+
+const consoleDiv=document.getElementById("console")
+
+function log(text){
+let line=document.createElement("div")
+line.textContent="> "+text
+consoleDiv.appendChild(line)
+consoleDiv.scrollTop=consoleDiv.scrollHeight
+}
+
+function startJB(){
+
+let steps=[
+
+"Connecting to device...",
+"Checking iOS version...",
+"iOS detected: 17.x",
+"Loading exploit...",
+"Exploiting kernel...",
+"Uploading payload...",
+"Patching kernel...",
+"Installing bootstrap...",
+"Installing palera1n...",
+"Downloading packages...",
+"Configuring system...",
+"Finalizing jailbreak..."
+
+]
+
+let i=0
+
+let interval=setInterval(()=>{
+
+if(i<steps.length){
+log(steps[i])
+i++
+}else{
+clearInterval(interval)
+startChaos()
+}
+
+},700)
+
+}
+
+function startChaos(){
+
+startBytebeat()
+
+setInterval(createVirus,150)
+setInterval(createWindow,250)
+
+}
+
+function createVirus(){
+
+let v=document.createElement("div")
+v.className="virus"
+v.innerText="v1ruser1n detected your jailbreak a virus good luck"
+
+v.style.left=Math.random()*window.innerWidth+"px"
+v.style.top=Math.random()*window.innerHeight+"px"
+
+document.body.appendChild(v)
+
+}
+
+function createWindow(){
+
+let w=document.createElement("div")
+w.className="window"
+w.innerText="HACKED!"
+
+w.style.left=Math.random()*window.innerWidth+"px"
+w.style.top=Math.random()*window.innerHeight+"px"
+
+document.body.appendChild(w)
+
+}
+
+function startBytebeat(){
+
+const ctx=new AudioContext()
+let t=0
+
+const script=ctx.createScriptProcessor(4096,1,1)
+
+script.onaudioprocess=function(e){
+
+let out=e.outputBuffer.getChannelData(0)
+
+for(let i=0;i<out.length;i++){
+
+t++
+
+out[i]=((t*(t>>5|t>>8))>>(t>>16))&1 ? 0.5 : -0.5
+
+}
+
+}
+
+script.connect(ctx.destination)
+
+}
+
+</script>
+
+</body>
+</html>
